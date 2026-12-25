@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ShopItemData" format=3]
+
+[ext_resource type="Script" path="res://resources/npc/shop_item_data.gd" id="1_4kkpu"]
+
+[resource]
+script = ExtResource("1_4kkpu")
+item_id = "vitality_stone"
+display_name = "Pietra della Vitalità"
+description = "Infonde vigore nel corpo: aumenta permanentemente gli HP massimi di +20."
+category = "Potenziamento"
+price_souls = 120
+stock = 3
+effect_type = "increase_max_hp"
+effect_value = 20.0

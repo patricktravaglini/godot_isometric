@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="NPCData" format=3]
+
+[ext_resource type="Script" path="res://resources/npc/npc_data.gd" id="1_npc"]
+[ext_resource type="Resource" path="res://resources/items/flask_shard.tres" id="2_flask"]
+[ext_resource type="Resource" path="res://resources/items/vitality_stone.tres" id="3_vit"]
+[ext_resource type="Resource" path="res://resources/items/firebomb.tres" id="4_bomb"]
+[ext_resource type="Resource" path="res://resources/items/knight_helm.tres" id="5_helm"]
+
+[resource]
+script = ExtResource("1_npc")
+npc_id = "merchant_aldric"
+display_name = "Aldric il Mercante"
+role_title = "Mercante Errante"
+robe_color = Color(0.26, 0.22, 0.18, 1)
+accent_color = Color(0.82, 0.62, 0.25, 1)
+greeting_lines = PackedStringArray("Ah, un'altra anima smarrita attira il tepore del falò...", "Il ferro arrugginisce e la carne cede, ma le anime restano la sola merce vera da queste parti.", "Se hai qualche anima da spendere, dai pure un'occhiata al mio carico.")
+repeat_lines = PackedStringArray("Sei tornato, cavaliere. Hai trovato nuove anime?")
+is_merchant = true
+shop_greeting = "Le anime tengono accesa la fiamma... e i miei affari. Cosa cerchi?"
+shop_items = Array[Resource]([ExtResource("2_flask"), ExtResource("3_vit"), ExtResource("4_bomb"), ExtResource("5_helm")])

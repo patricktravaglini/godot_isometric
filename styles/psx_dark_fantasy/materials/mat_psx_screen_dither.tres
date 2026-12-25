@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://styles/psx_dark_fantasy/shaders/psx_screen_dither.gdshader" id="1_scr"]
+
+[resource]
+shader = ExtResource("1_scr")
+shader_parameter/pixel_size = 1.0
+shader_parameter/color_depth = 36.0
+shader_parameter/dither_strength = 0.42
+shader_parameter/vignette_strength = 0.20

@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/npc_interaction_ui.gd" id="1_x01in"]
+
+[node name="root" type="CanvasLayer" unique_id=1485868908]
+script = ExtResource("1_x01in")

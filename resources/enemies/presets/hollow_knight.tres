@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://resources/enemies/enemy_data.gd" id="1_7mus0"]
+
+[resource]
+script = ExtResource("1_7mus0")
+enemy_id = "hollow_knight"
+display_name = "Cavaliere Vuoto"
+max_hp = 130.0
+armor_color = Color(0.24, 0.22, 0.25, 1)
+accent_color = Color(0.64, 0.16, 0.14, 1)

@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "slot:gate_iron"
+albedo_color = Color(0.22, 0.23, 0.26, 1)
+metallic = 0.72
+roughness = 0.45

@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/level_manager.gd" id="1_lm"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_pl"]
+[ext_resource type="PackedScene" path="res://scenes/camera/isometric_camera_rig.tscn" id="3_cam"]
+[ext_resource type="Script" path="res://scripts/ui/debug_overlay.gd" id="4_dbg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/npc_interaction_ui.tscn" id="5_npcui"]
+[ext_resource type="PackedScene" path="res://scenes/ui/game_hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/inventory_ui.tscn" id="7_inv"]
+[ext_resource type="PackedScene" path="res://scenes/ui/bonfire_ui.tscn" id="8_bf"]
+
+[sub_resource type="Environment" id="Environment_core"]
+background_mode = 1
+background_color = Color(0.045, 0.055, 0.085, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.24, 0.27, 0.36, 1)
+ambient_light_energy = 0.72
+tonemap_mode = 3
+glow_enabled = true
+glow_intensity = 0.4
+fog_enabled = true
+fog_light_color = Color(0.08, 0.095, 0.14, 1)
+fog_density = 0.014
+
+[node name="CoreSystems" type="Node3D"]
+script = ExtResource("1_lm")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_core")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.8253356, -0.45928895, 0.328443, 0, 0.5816831, 0.8134155, -0.5646425, -0.6713408, 0.4800838, 0, 0, 0)
+light_color = Color(0.76, 0.86, 0.95, 1)
+light_energy = 1.15
+shadow_enabled = true
+
+[node name="Player" parent="." instance=ExtResource("2_pl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+
+[node name="IsometricCameraRig" parent="." instance=ExtResource("3_cam")]
+target_path = NodePath("../Player")
+
+[node name="DebugHUD" type="CanvasLayer" parent="."]
+script = ExtResource("4_dbg")
+
+[node name="NPCInteractionUI" parent="." instance=ExtResource("5_npcui")]
+
+[node name="GameHUD" parent="." instance=ExtResource("6_hud")]
+
+[node name="InventoryUI" parent="." instance=ExtResource("7_inv")]
+
+[node name="BonfireUI" parent="." instance=ExtResource("8_bf")]

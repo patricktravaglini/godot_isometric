@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="VisualStyleProfile" format=3]
+
+[ext_resource type="Script" path="res://scripts/visuals/visual_style_profile.gd" id="1_vsp"]
+
+[resource]
+script = ExtResource("1_vsp")
+style_id = "greybox"
+display_name = "Prototipo Greybox"
+description = "Materiali neutri base senza texture ne' post-process. Utile per debug livelli e confronto A/B."
+surface_materials = {}
+entity_textures = {}
+entity_texture_nearest = false
+entity_texture_triplanar = false
+entity_texture_scale = 1.0
+use_environment_overrides = false
+viewport_3d_scale = 1.0

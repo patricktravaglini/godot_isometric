@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ShopItemData" format=3]
+
+[ext_resource type="Script" path="res://resources/npc/shop_item_data.gd" id="1_sjgyw"]
+
+[resource]
+script = ExtResource("1_sjgyw")
+item_id = "flask_shard"
+display_name = "Frammento di Fiaschetta"
+description = "Aumenta di 1 le cariche massime della tua Fiaschetta curativa e la ricarica subito."
+category = "Potenziamento"
+price_souls = 100
+stock = 2
+effect_type = "add_flask_charge"
+effect_value = 1.0

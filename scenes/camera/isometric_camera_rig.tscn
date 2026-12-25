@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/camera/isometric_camera_rig.gd" id="1_1wt7w"]
+
+[node name="root" type="Node3D" unique_id=868173447]
+script = ExtResource("1_1wt7w")
+
+[node name="Pivot" type="Node3D" parent="." unique_id=442988952]
+transform = Transform3D(0.7071069, 0, 0.70710665, 0, 1, 0, -0.70710665, 0, 0.7071069, 0, 0, 0)
+
+[node name="Boom" type="Node3D" parent="Pivot" unique_id=479341538]
+transform = Transform3D(1, 0, 0, 0, 0.743145, 0.6691304, 0, -0.6691304, 0.743145, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Pivot/Boom" unique_id=1577282481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 19)
+current = true
+fov = 34.0

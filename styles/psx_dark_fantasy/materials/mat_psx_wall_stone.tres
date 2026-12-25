@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://styles/psx_dark_fantasy/shaders/psx_triplanar_world.gdshader" id="1_sh"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_sh")
+shader_parameter/tint_color = Color(0.86, 0.89, 0.96, 1)
+shader_parameter/world_uv_scale = 0.45
+shader_parameter/triplanar_sharpness = 10.0
+shader_parameter/base_roughness = 0.92
+shader_parameter/base_metallic = 0.0
+shader_parameter/macro_noise_scale = 0.12
+shader_parameter/macro_darken_strength = 0.24
+shader_parameter/macro_tint = Color(0.64, 0.72, 0.68, 1)
+shader_parameter/wetness_variation = 0.18
+shader_parameter/base_grime_height = 1.05
+shader_parameter/base_grime_strength = 0.42
+shader_parameter/base_ground_y = 0.0
+shader_parameter/color_steps = 28.0
+shader_parameter/vertex_snap_resolution = 0.0

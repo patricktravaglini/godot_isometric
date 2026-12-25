@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ShopItemData" format=3]
+
+[ext_resource type="Script" path="res://resources/npc/shop_item_data.gd" id="1_27efu"]
+
+[resource]
+script = ExtResource("1_27efu")
+item_id = "firebomb"
+display_name = "Bomba Incendiaria"
+description = "Fiala piena di cenere ardente. Riposta nell'inventario per i futuri quick-slot."
+price_souls = 40

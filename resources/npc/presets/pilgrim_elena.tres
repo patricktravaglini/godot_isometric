@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="NPCData" format=3]
+
+[ext_resource type="Script" path="res://resources/npc/npc_data.gd" id="1_kgv33"]
+
+[resource]
+script = ExtResource("1_kgv33")
+npc_id = "pilgrim_elena"
+display_name = "Elena la Pellegrina"
+role_title = "Custode delle Ceneri"
+robe_color = Color(0.2, 0.24, 0.34, 1)
+accent_color = Color(0.72, 0.76, 0.85, 1)
+greeting_lines = PackedStringArray("Fermati un istante vicino al falò, viandante. L\'oscurità qui divora i frettolosi.", "Il manichino al centro telegrafa la sua onda: premi LT al momento giusto per deviarla e aprire la guardia.", "Se ti servono scorte, parla con Aldric vicino alla fiamma. Le anime ti guideranno.")
+repeat_lines = PackedStringArray("Che la fiamma ti protegga, viandante. Non esitare a riposare al falò quando serve.")

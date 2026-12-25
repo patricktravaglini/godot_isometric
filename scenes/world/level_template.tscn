@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/core_systems.tscn" id="1_core"]
+[ext_resource type="MeshLibrary" path="res://resources/world/dungeon_meshlib.tres" id="2_mlib"]
+[ext_resource type="PackedScene" path="res://scenes/world/prefabs/spawn_point.tscn" id="3_sp"]
+[ext_resource type="PackedScene" path="res://scenes/world/prefabs/bonfire.tscn" id="4_bf"]
+[ext_resource type="Material" path="res://resources/materials/slots/floor_stone.tres" id="5_m_floor"]
+
+[node name="LevelTemplate" type="Node3D"]
+
+[node name="CoreSystems" parent="." instance=ExtResource("1_core")]
+area_name = "NUOVA AREA"
+area_subtitle = "Sottotitolo Zona"
+
+[node name="StarterFloor" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(16, 1, 16)
+material = ExtResource("5_m_floor")
+
+[node name="GridMap" type="GridMap" parent="."]
+mesh_library = ExtResource("2_mlib")
+cell_size = Vector3(2, 1, 2)
+
+[node name="SpawnPointDefault" parent="." instance=ExtResource("3_sp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 4)
+
+[node name="Bonfire" parent="." instance=ExtResource("4_bf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, 1.5)
+bonfire_id = "template_bonfire"
+bonfire_name = "Falò della Soglia"

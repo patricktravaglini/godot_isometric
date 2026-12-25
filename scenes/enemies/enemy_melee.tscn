@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_ai.gd" id="1_ng1fn"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fl1nt"]
+radius = 0.46
+height = 1.9
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ng1fn"]
+radius = 0.65
+height = 1.9
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3xip1"]
+size = Vector3(2.1, 1.2, 2.1)
+
+[node name="root" type="CharacterBody3D" unique_id=1630584333]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_ng1fn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=311938460]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("CapsuleShape3D_fl1nt")
+
+[node name="VisualRoot" type="Node3D" parent="." unique_id=267888292]
+
+[node name="Hurtbox" type="Area3D" parent="." unique_id=1352010312]
+collision_layer = 32
+collision_mask = 8
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=1163686650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("CapsuleShape3D_ng1fn")
+
+[node name="AttackHitbox" type="Area3D" parent="." unique_id=720848348]
+collision_layer = 16
+collision_mask = 32
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AttackHitbox" unique_id=1003104179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, -1.45)
+shape = SubResource("BoxShape3D_3xip1")
+
+[node name="StatusLabel3D" type="Label3D" parent="." unique_id=218408997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.45, 0)
+visible = false
+billboard = 1
+font_size = 28
+outline_size = 6

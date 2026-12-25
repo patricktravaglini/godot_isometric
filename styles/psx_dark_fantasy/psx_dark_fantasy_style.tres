@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="VisualStyleProfile" format=3]
+
+[ext_resource type="Script" path="res://scripts/visuals/visual_style_profile.gd" id="1_vsp"]
+[ext_resource type="Material" path="res://styles/psx_dark_fantasy/materials/mat_psx_floor_stone.tres" id="2_fs"]
+[ext_resource type="Material" path="res://styles/psx_dark_fantasy/materials/mat_psx_floor_cobble.tres" id="3_fc"]
+[ext_resource type="Material" path="res://styles/psx_dark_fantasy/materials/mat_psx_wall_stone.tres" id="4_ws"]
+[ext_resource type="Material" path="res://styles/psx_dark_fantasy/materials/mat_psx_wall_low.tres" id="5_wl"]
+[ext_resource type="Material" path="res://styles/psx_dark_fantasy/materials/mat_psx_pillar_stone.tres" id="6_ps"]
+[ext_resource type="Material" path="res://styles/psx_dark_fantasy/materials/mat_psx_stairs_stone.tres" id="7_ss"]
+[ext_resource type="Material" path="res://styles/psx_dark_fantasy/materials/mat_psx_arch_stone.tres" id="8_as"]
+[ext_resource type="Material" path="res://styles/psx_dark_fantasy/materials/mat_psx_platform_stone.tres" id="9_pl"]
+[ext_resource type="Material" path="res://styles/psx_dark_fantasy/materials/mat_psx_gate_iron.tres" id="10_gi"]
+[ext_resource type="Material" path="res://styles/psx_dark_fantasy/materials/mat_psx_gate_trim.tres" id="11_gt"]
+[ext_resource type="Material" path="res://styles/psx_dark_fantasy/materials/mat_psx_entity_rim.tres" id="12_rim"]
+[ext_resource type="ShaderMaterial" path="res://styles/psx_dark_fantasy/materials/mat_psx_screen_dither.tres" id="13_scr"]
+
+[resource]
+script = ExtResource("1_vsp")
+style_id = "psx_dark_fantasy"
+display_name = "Neo-PSX Dark Fantasy"
+description = "Stile retro PS1 moderno: texture pixel-art 128px Triplanar, macro-noise anti-tiling, rim-light leggibilita' e dithering Bayer sotto la HUD 1080p."
+surface_materials = {
+"arch_stone": ExtResource("8_as"),
+"floor_cobble": ExtResource("3_fc"),
+"floor_stone": ExtResource("2_fs"),
+"gate_iron": ExtResource("10_gi"),
+"gate_trim": ExtResource("11_gt"),
+"pillar_stone": ExtResource("6_ps"),
+"platform_stone": ExtResource("9_pl"),
+"stairs_stone": ExtResource("7_ss"),
+"wall_low": ExtResource("5_wl"),
+"wall_stone": ExtResource("4_ws")
+}
+surface_texture_paths = {
+"arch_stone": "res://styles/psx_dark_fantasy/textures/pillar_carved_128.png",
+"floor_cobble": "res://styles/psx_dark_fantasy/textures/stone_cobble_128.png",
+"floor_stone": "res://styles/psx_dark_fantasy/textures/stone_floor_128.png",
+"gate_iron": "res://styles/psx_dark_fantasy/textures/iron_gate_128.png",
+"gate_trim": "res://styles/psx_dark_fantasy/textures/iron_gate_128.png",
+"pillar_stone": "res://styles/psx_dark_fantasy/textures/pillar_carved_128.png",
+"platform_stone": "res://styles/psx_dark_fantasy/textures/stairs_stone_128.png",
+"stairs_stone": "res://styles/psx_dark_fantasy/textures/stairs_stone_128.png",
+"wall_low": "res://styles/psx_dark_fantasy/textures/wall_brick_128.png",
+"wall_stone": "res://styles/psx_dark_fantasy/textures/wall_brick_128.png"
+}
+entity_textures = {}
+entity_texture_paths = {
+"armor": "res://styles/psx_dark_fantasy/textures/entity_armor_64.png",
+"ash": "res://styles/psx_dark_fantasy/textures/entity_ash_64.png",
+"chainmail": "res://styles/psx_dark_fantasy/textures/entity_chainmail_64.png",
+"cloth": "res://styles/psx_dark_fantasy/textures/entity_cloth_64.png",
+"default": "res://styles/psx_dark_fantasy/textures/entity_armor_64.png",
+"leather": "res://styles/psx_dark_fantasy/textures/entity_leather_64.png",
+"metal": "res://styles/psx_dark_fantasy/textures/entity_metal_64.png",
+"skin": "res://styles/psx_dark_fantasy/textures/entity_skin_64.png",
+"wood": "res://styles/psx_dark_fantasy/textures/entity_wood_64.png"
+}
+entity_texture_nearest = true
+entity_texture_triplanar = true
+entity_texture_scale = 2.6
+entity_next_pass = ExtResource("12_rim")
+use_environment_overrides = true
+background_color = Color(0.038, 0.046, 0.072, 1)
+ambient_light_color = Color(0.32, 0.36, 0.46, 1)
+ambient_light_energy = 0.88
+fog_enabled = true
+fog_light_color = Color(0.068, 0.082, 0.12, 1)
+fog_density = 0.017
+glow_enabled = true
+glow_intensity = 0.42
+ssao_enabled = true
+ssao_radius = 1.0
+ssao_intensity = 1.65
+directional_light_color = Color(0.78, 0.86, 0.96, 1)
+directional_light_energy = 1.32
+post_process_material = ExtResource("13_scr")
+viewport_3d_scale = 1.0

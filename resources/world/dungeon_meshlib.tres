@@ -1,0 +1,53 @@
+[gd_resource type="MeshLibrary" format=3]
+
+[ext_resource type="Material" path="res://resources/materials/slots/floor_stone.tres" id="1_fs"]
+[ext_resource type="Material" path="res://resources/materials/slots/floor_cobble.tres" id="2_fc"]
+[ext_resource type="Material" path="res://resources/materials/slots/wall_stone.tres" id="3_ws"]
+[ext_resource type="Material" path="res://resources/materials/slots/wall_low.tres" id="4_wl"]
+[ext_resource type="Material" path="res://resources/materials/slots/pillar_stone.tres" id="5_ps"]
+[ext_resource type="Material" path="res://resources/materials/slots/stairs_stone.tres" id="6_ss"]
+[ext_resource type="Material" path="res://resources/materials/slots/arch_stone.tres" id="7_as"]
+
+[sub_resource type="BoxMesh" id="Mesh_FloorStone"]
+material = ExtResource("1_fs")
+size = Vector3(2, 0.5, 2)
+
+[sub_resource type="BoxMesh" id="Mesh_FloorCobble"]
+material = ExtResource("2_fc")
+size = Vector3(2, 0.5, 2)
+
+[sub_resource type="BoxMesh" id="Mesh_WallStone"]
+material = ExtResource("3_ws")
+size = Vector3(2, 3, 2)
+
+[sub_resource type="BoxMesh" id="Mesh_WallLow"]
+material = ExtResource("4_wl")
+size = Vector3(2, 1.2, 2)
+
+[sub_resource type="BoxMesh" id="Mesh_PillarStone"]
+material = ExtResource("5_ps")
+size = Vector3(1.2, 5, 1.2)
+
+[sub_resource type="BoxMesh" id="Mesh_StairsBlock"]
+material = ExtResource("6_ss")
+size = Vector3(2, 1, 2)
+
+[sub_resource type="BoxMesh" id="Mesh_ArchLintel"]
+material = ExtResource("7_as")
+size = Vector3(2, 1, 2)
+
+[resource]
+item/0/name = "FloorStone"
+item/0/mesh = SubResource("Mesh_FloorStone")
+item/1/name = "FloorCobble"
+item/1/mesh = SubResource("Mesh_FloorCobble")
+item/2/name = "WallStone"
+item/2/mesh = SubResource("Mesh_WallStone")
+item/3/name = "WallLow"
+item/3/mesh = SubResource("Mesh_WallLow")
+item/4/name = "PillarStone"
+item/4/mesh = SubResource("Mesh_PillarStone")
+item/5/name = "StairsBlock"
+item/5/mesh = SubResource("Mesh_StairsBlock")
+item/6/name = "ArchLintel"
+item/6/mesh = SubResource("Mesh_ArchLintel")

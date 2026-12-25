@@ -1,0 +1,121 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/core_systems.tscn" id="1_core"]
+[ext_resource type="MeshLibrary" path="res://resources/world/dungeon_meshlib.tres" id="2_mlib"]
+[ext_resource type="PackedScene" path="res://scenes/world/prefabs/spawn_point.tscn" id="3_sp"]
+[ext_resource type="PackedScene" path="res://scenes/world/prefabs/bonfire.tscn" id="4_bf"]
+[ext_resource type="PackedScene" path="res://scenes/world/prefabs/event_trigger.tscn" id="5_et"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy_melee.tscn" id="6_en"]
+[ext_resource type="Resource" path="res://resources/enemies/presets/hollow_knight.tres" id="7_hk"]
+[ext_resource type="Material" path="res://resources/materials/slots/floor_cobble.tres" id="8_m_floor"]
+[ext_resource type="Material" path="res://resources/materials/slots/wall_stone.tres" id="9_m_wall"]
+[ext_resource type="Material" path="res://resources/materials/slots/pillar_stone.tres" id="10_m_pillar"]
+
+[node name="RuinedCourtyard" type="Node3D"]
+
+[node name="CoreSystems" parent="." instance=ExtResource("1_core")]
+area_name = "CORTILE DELLE ROVINE"
+area_subtitle = "Passaggio del Guardiano"
+
+[node name="GridMap" type="GridMap" parent="."]
+mesh_library = ExtResource("2_mlib")
+cell_size = Vector3(2, 1, 2)
+
+[node name="Geometry" type="Node3D" parent="."]
+
+[node name="Floor" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(26, 1, 26)
+material = ExtResource("8_m_floor")
+
+[node name="WallNorth" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -12.5)
+use_collision = true
+size = Vector3(26, 3, 1)
+material = ExtResource("9_m_wall")
+
+[node name="WallEast" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 1.5, 0)
+use_collision = true
+size = Vector3(1, 3, 26)
+material = ExtResource("9_m_wall")
+
+[node name="WallWest" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 1.5, 0)
+use_collision = true
+size = Vector3(1, 3, 26)
+material = ExtResource("9_m_wall")
+
+[node name="WallSouthLeft" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 1.5, 12.5)
+use_collision = true
+size = Vector3(11, 3, 1)
+material = ExtResource("9_m_wall")
+
+[node name="WallSouthRight" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 1.5, 12.5)
+use_collision = true
+size = Vector3(11, 3, 1)
+material = ExtResource("9_m_wall")
+
+[node name="Pillar1" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 2.5, -4)
+use_collision = true
+size = Vector3(1.6, 5, 1.6)
+material = ExtResource("10_m_pillar")
+
+[node name="Pillar2" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 2.5, -4)
+use_collision = true
+size = Vector3(1.6, 5, 1.6)
+material = ExtResource("10_m_pillar")
+
+[node name="Pillar3" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 2.5, 5)
+use_collision = true
+size = Vector3(1.6, 5, 1.6)
+material = ExtResource("10_m_pillar")
+
+[node name="Pillar4" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 2.5, 5)
+use_collision = true
+size = Vector3(1.6, 5, 1.6)
+material = ExtResource("10_m_pillar")
+
+[node name="SpawnFromArena" parent="." instance=ExtResource("3_sp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 9)
+spawn_tag = "from_arena"
+
+[node name="CourtyardBonfire" parent="." instance=ExtResource("4_bf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 8.5)
+bonfire_id = "courtyard_bonfire"
+bonfire_name = "Falò del Cortile"
+
+[node name="LoreMonolith" parent="." instance=ExtResource("5_et")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -1)
+trigger_id = "courtyard_monolith"
+one_shot = true
+require_interact = true
+interact_prompt = "Leggi il Monolite"
+show_pedestal = true
+pedestal_color = Color(0.45, 0.88, 1, 1)
+set_flag = "read_courtyard_monolith"
+banner_title = "MEMORIA DEL GUARDIANO"
+banner_subtitle = "+75 Anime ottenute"
+banner_color = Color(0.48, 0.92, 1, 1)
+dialogue_speaker = "Monolite Antico"
+dialogue_role = "Iscrizione sulle Rovine"
+dialogue_lines = PackedStringArray("«Qui cadde il primo custode del sigillo settentrionale.»", "«Porta queste ceneri oltre il cancello, finché la fiamma regge.»")
+grant_souls = 75
+
+[node name="CourtyardGuard" parent="." instance=ExtResource("6_en")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -6)
+enemy_data = ExtResource("7_hk")
+
+[node name="ReturnPortalToArena" parent="." instance=ExtResource("5_et")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.2)
+one_shot = false
+trigger_size = Vector3(4, 3, 2)
+change_scene_path = "res://scenes/world/test_arena.tscn"
+target_spawn_tag = "from_courtyard"

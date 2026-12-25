@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://styles/psx_dark_fantasy/shaders/psx_entity_rim.gdshader" id="1_rim"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_rim")
+shader_parameter/rim_color = Color(0.56, 0.68, 0.86, 1)
+shader_parameter/rim_power = 3.2
+shader_parameter/rim_strength = 0.46
